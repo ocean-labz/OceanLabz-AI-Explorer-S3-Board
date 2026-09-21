@@ -71,10 +71,11 @@ All examples are organized by complexity (Beginner → Advanced) and by feature 
 | 11 | [Camera Test](05-camera/01_camera_test/) | `05-camera/01_camera_test/` | Initialize and capture from OV2640 |
 | 12 | [Camera Streaming](05-camera/02_camera_streaming/) | `05-camera/02_camera_streaming/` | Stream camera over WiFi |
 | 13 | [Camera + SD Capture](05-camera/03_camera_sd_capture/) | `05-camera/03_camera_sd_capture/` | Capture photos to SD card |
-| 14 | [MP3 Player](06-advanced/01_mp3_player/) | `06-advanced/01_mp3_player/` | Play MP3 from SD via speaker |
-| 15 | [Voice Recorder](06-advanced/02_voice_recorder/) | `06-advanced/02_voice_recorder/` | Record mic to SD, play back |
-| 16 | [WiFi Audio Streamer](06-advanced/03_wifi_audio_streamer/) | `06-advanced/03_wifi_audio_streamer/` | Stream audio over WiFi |
-| 17 | [Voice Assistant Demo](03-audio/03_voice_assistant_demo/) | `03-audio/03_voice_assistant_demo/` | Voice command recognition |
+| 14 | [Camera → TFT Streaming](05-camera/04_camera_tft_stream/) | `05-camera/04_camera_tft_stream/` | Live camera feed on 1.8" TFT display |
+| 15 | [MP3 Player](06-advanced/01_mp3_player/) | `06-advanced/01_mp3_player/` | Play MP3 from SD via speaker |
+| 16 | [Voice Recorder](06-advanced/02_voice_recorder/) | `06-advanced/02_voice_recorder/` | Record mic to SD, play back |
+| 17 | [WiFi Audio Streamer](06-advanced/03_wifi_audio_streamer/) | `06-advanced/03_wifi_audio_streamer/` | Stream audio over WiFi |
+| 18 | [Voice Assistant Demo](03-audio/03_voice_assistant_demo/) | `03-audio/03_voice_assistant_demo/` | Voice command recognition |
 
 **Learning Goals:**
 - Camera initialization and image capture

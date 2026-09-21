@@ -324,13 +324,8 @@ All examples are organized by complexity and feature. Open them directly from th
 ## 🌍 Community
 
 | Resource | Link |
-|----------|------|
-| 📖 Documentation | [docs/](docs/) |
-| 💬 Discussions | [GitHub Discussions](https://github.com/ocean-labz/OceanLabz-AI-Explorer-S3-Board/discussions) |
-| 🐛 Issue Tracker | [GitHub Issues](https://github.com/ocean-labz/OceanLabz-AI-Explorer-S3-Board/issues) |
-| 📦 Releases | [Releases Page](https://github.com/ocean-labz/OceanLabz-AI-Explorer-S3-Board/releases) |
-| 🛠️ Tools | [tools/](tools/) |
-| ▶️ Video Tutorials | [YouTube Playlist](https://youtube.com/@ocean-labz) (placeholder) |
+
+| ▶️ Video Tutorials | [YouTube Playlist](https://youtube.com/@oceanlabzdotin) |
 
 ---
 
@@ -352,7 +347,7 @@ See the [LICENSE](LICENSE) file for full details.
 ---
 
 <div align="center">
-  <p>Made with 🌊 by <a href="https://github.com/ocean-labz">OceanLabz</a></p>
+  <p>Made with ❤️ by <a href="https://github.com/ocean-labz">OceanLabz</a></p>
   <p>
     <a href="https://github.com/ocean-labz/OceanLabz-AI-Explorer-S3-Board">GitHub</a> •
     <a href="https://youtube.com/@ocean-labz">YouTube</a> •

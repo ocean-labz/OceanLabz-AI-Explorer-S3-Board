@@ -43,8 +43,8 @@ Install via Library Manager:
 | TFT Pin | GPIO |
 |---------|:----:|
 | BL (Backlight) | **42** |
-| MOSI | **43** |
-| CLK | **44** |
+| MOSI | **44** |
+| CLK | **43** |
 | DC | **38** |
 | RST | **1** |
 | CS | **45** |

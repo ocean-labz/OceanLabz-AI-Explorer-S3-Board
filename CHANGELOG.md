@@ -13,7 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Peripheral guides (Display, Audio, Camera, Storage, Communication)
 - Troubleshooting reference with recovery procedures
 - API reference with complete pin definitions and helper functions
-- 17 example sketches across 6 categories
+- 18 example sketches across 6 categories
+- Camera → TFT streaming example (`05-camera/04_camera_tft_stream`) — live RGB565 viewfinder on the 1.8" ST7735 display
 - Contribution guidelines, code of conduct, and documentation standards
 - GitHub issue templates (bug report, feature request, question, documentation)
 - CI workflow for example compilation checks

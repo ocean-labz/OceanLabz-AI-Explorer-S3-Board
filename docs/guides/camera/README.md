@@ -82,6 +82,7 @@ Camera frames require PSRAM. This is an **absolute requirement** — no PSRAM = 
 | [Camera Streaming](../../examples/05-camera/02_camera_streaming/) | Stream video over WiFi to web browser | Intermediate |
 | [Camera + TFT Viewfinder](../../examples/02-display/03_tft_camera_viewfinder/) | Live camera feed on TFT display | Intermediate |
 | [Camera + SD Capture](../../examples/05-camera/03_camera_sd_capture/) | Capture photos and save to SD card | Advanced |
+| [Camera → TFT Streaming](../../examples/05-camera/04_camera_tft_stream/) | Live RGB565 camera feed on the 1.8" TFT — no WiFi needed | Advanced |
 
 ---
 
