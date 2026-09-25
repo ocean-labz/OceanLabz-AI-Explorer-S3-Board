@@ -150,7 +150,7 @@ def story():
         ("Memory", "512 KB SRAM, 16 MB flash, 8 MB OPI PSRAM"), ("Wireless", "Wi-Fi 4 and Bluetooth 5 LE"),
         ("Programming", "Arduino IDE 2.x; fallback board: ESP32S3 Dev Module"), ("USB", "USB Type-C with native USB Serial/JTAG"),
         ("Dimensions", "60 mm x 40 mm - repository claim"),
-    ], [45 * mm, CW - 45 * mm], CYAN), Spacer(1, 7), callout("Display sharing", "OLED and TFT use GPIO43 and GPIO44. Use only one display type at a time for the documented examples.")]
+    ], [45 * mm, CW - 45 * mm], CYAN), Spacer(1, 7), callout("Display sharing", "OLED and TFT use GPIO38 and GPIO42. Use only one display type at a time for the documented examples.")]
 
     board_photo = Image(str(BOARD_IMAGE), width=166 * mm, height=166 * mm)
     board_photo.hAlign = "CENTER"
@@ -176,9 +176,9 @@ def story():
         ("microSD", "CMD / CLK / D0", "3 / 2 / 46"), ("WS2812B RGB LED", "Data", "14"),
     ], [58 * mm, 65 * mm, CW - 123 * mm], BLUE), Spacer(1, 7)]
     s += [p("Display connections", "h2"), table(["Display", "Signals", "GPIO"], [
-        ("I2C OLED", "SDA / SCL", "43 / 44"), ("SPI TFT", "BL / MOSI / SCLK", "42 / 43 / 44"),
-        ("SPI TFT", "DC / RST / CS", "38 / 1 / 45"),
-    ], [48 * mm, 70 * mm, CW - 118 * mm], PURPLE), Spacer(1, 6), callout("TFT mapping note", "The working ST7735 example uses MOSI=GPIO43 and SCLK=GPIO44. Some README tables reverse these signals. Follow the exact example used for your display.", ORANGE), Spacer(1, 8)]
+        ("I2C OLED", "SDA / SCL", "38 / 42"), ("SPI TFT", "BL / MOSI / SCLK", "44 / 42 / 38"),
+        ("SPI TFT", "DC / RST / CS", "1 / 43 / 45"),
+    ], [48 * mm, 70 * mm, CW - 118 * mm], PURPLE), Spacer(1, 6), callout("TFT mapping note", "The canonical mapping uses MOSI=GPIO42 and SCLK=GPIO38 (BL=44, DC=1, RST=43, CS=45). Follow the exact example used for your display.", ORANGE), Spacer(1, 8)]
     s += [p("Camera implementation map", "h2"), table(["Signal", "GPIO", "Signal", "GPIO"], [
         ("XCLK", "15", "VSYNC", "6"), ("SCCB SDA / SCL", "4 / 5", "HREF / PCLK", "7 / 13"),
         ("D0 / D1", "11 / 9", "D2 / D3", "8 / 10"), ("D4 / D5", "12 / 18", "D6 / D7", "17 / 16"),
@@ -219,8 +219,8 @@ def story():
     s += [table(["Problem", "Quick checks"], [
         ("Board not detected", "Use a data USB cable; try another port; press RESET; enter BOOT download mode."),
         ("Upload fails", "Select the correct board and port; update ESP32 core; lower speed to 115200."),
-        ("OLED not working", "Check GPIO43/44, address 0x3C or 0x3D, 3.3 V power, and library."),
-        ("TFT not working", "Confirm controller/library and the working example's MOSI43/SCLK44 mapping."),
+        ("OLED not working", "Check GPIO38/42, address 0x3C or 0x3D, 3.3 V power, and library."),
+        ("TFT not working", "Confirm controller/library and the canonical MOSI42/SCLK38 mapping."),
         ("Audio not working", "Match I2S pins, speaker wiring, sample rate, and 3.3 V logic."),
         ("SD card fails", "Use FAT32 and 1-bit mode; check CMD3, CLK2, D0=46."),
         ("Camera not working", "Reseat cable, enable OPI PSRAM, select sensor, and start at low resolution."),
@@ -230,7 +230,7 @@ def story():
     s += [PageBreak(), section(7, "Important Notes", PURPLE), Spacer(1, 4),
           p("The repository contains useful examples and wiring guidance, but several descriptions were written at different stages of the project and do not always agree. The notes below preserve those uncertainties so users can distinguish demonstrated software behavior from physical-board details that still need confirmation.")]
     s += [cards([
-        ("TFT signal order", "README/header and working-example assignments differ. The working example uses MOSI43 and SCLK44.", ORANGE),
+        ("TFT signal order", "All repository sources now use MOSI42 and SCLK38 (BL44, DC1, RST43, CS45). Earlier MOSI43/SCLK44 references are obsolete.", ORANGE),
         ("SD mode", "Despite some 4-bit wording, executable examples initialize SD_MMC in 1-bit mode.", GREEN),
         ("Camera mapping", "The camera guide differs from repeated examples and the central pin header.", PURPLE),
         ("Battery charging", "Charging is claimed in the main README but contradicted by base-versus-Pro documentation.", RED),

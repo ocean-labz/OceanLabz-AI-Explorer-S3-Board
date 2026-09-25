@@ -21,14 +21,14 @@ Display "OceanLabz AI Explorer S3" and a live uptime counter on an I²C OLED dis
 
 | OLED Pin | AI Explorer S3 GPIO |
 |----------|:-------------------:|
-| SDA | **43** |
-| SCL | **44** |
+| SDA | **38** |
+| SCL | **42** |
 | VCC | **3.3V** |
 | GND | **GND** |
 
 > ⚠️ **Address:** Most OLED modules default to I²C address `0x3C`. If yours uses `0x3D`, change `OLED_ADDR` in the sketch.
 >
-> ⚠️ **Shared pins:** GPIO43 and GPIO44 are also used by the SPI TFT display. Do **not** connect both an OLED and a TFT at the same time.
+> ⚠️ **Shared pins:** GPIO38 and GPIO42 are also used by the SPI TFT display. Do **not** connect both an OLED and a TFT at the same time.
 
 ## Steps
 
@@ -74,7 +74,7 @@ Uptime: 3s
 ```
 01_oled_hello.ino
 ├── setup()              → Init I²C, init OLED, draw static splash, print status
-│   ├── Wire.begin()     → I²C bus on pins 43 (SDA) / 44 (SCL)
+│   ├── Wire.begin()     → I²C bus on pins 38 (SDA) / 42 (SCL)
 │   ├── display.begin()  → Initialise SSD1306 driver
 │   └── display.display()→ Show "OceanLabz / AI / Explorer S3" for 1.5 s
 └── loop()               → Every 1 second:
@@ -87,7 +87,7 @@ Uptime: 3s
 
 | Problem | Solution |
 |---------|----------|
-| No display, "OLED initialisation FAILED" in Serial | Check wiring (SDA→43, SCL→44, VCC→3.3V, GND→GND) |
+| No display, "OLED initialisation FAILED" in Serial | Check wiring (SDA→38, SCL→42, VCC→3.3V, GND→GND) |
 | No display but wiring looks correct | Try address `0x3D` instead of `0x3C` |
 | Garbled text | Update **Adafruit SSD1306** and **Adafruit GFX** libraries |
 | Dim display | Some OLEDs have a contrast register; adjust `display.setTextColor()` |

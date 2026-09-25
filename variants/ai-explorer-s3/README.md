@@ -22,8 +22,8 @@ This directory contains board variant files for the **AI Explorer S3** base mode
 | **INMP441 Mic** | WS=39, SCK=40, SD=41 | I²S Port 0 |
 | **MAX98357A Amp** | LRCK=21, BCLK=48, DIN=47 | I²S Port 1 |
 | **SD_MMC** | CMD=3, CLK=2, D0=46 | 1-bit mode only |
-| **TFT Display** | BL=42, MOSI=44, CLK=43, DC=38, RST=1, CS=45 | SPI |
-| **OLED Display** | SDA=43, SCL=44 | I²C (shares pins with TFT) |
+| **TFT Display** | BL=44, MOSI=42, CLK=38, DC=1, RST=43, CS=45 | SPI |
+| **OLED Display** | SDA=38, SCL=42 | I²C (shares pins with TFT) |
 | **Camera** | Full parallel interface | PSRAM required |
 
 ## Specs

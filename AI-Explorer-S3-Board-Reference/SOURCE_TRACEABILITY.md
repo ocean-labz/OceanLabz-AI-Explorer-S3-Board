@@ -27,7 +27,7 @@ Executable code establishes what the example attempts to configure. It does not 
 | INMP441 | WS39, SCK40, SD41; I2S port 0 | Central header, mic sketch, voice sketch | High/implemented |
 | MAX98357A | LRCK21, BCLK48, DIN47; I2S port 1 | Central header, speaker sketch, audio sketches | High/implemented |
 | SD_MMC | CMD3, CLK2, D0=46; one-bit mode | Central header and every SD implementation | High/implemented |
-| OLED | SDA43, SCL44, 128x64, address 0x3C | OLED sketch and guide | High/example |
+| OLED | SDA38, SCL42, 128x64, address 0x3C | OLED sketch and guide | High/example |
 | BOOT | GPIO0 | Camera capture sketch and upload guides | High/implemented |
 | USB monitor | 115200 baud | Upload guide, examples, VS Code config | High |
 | FPC camera presence | 24-pin connector claimed | Camera guide and camera examples | Medium/documented |
@@ -44,11 +44,11 @@ Executable code establishes what the example attempts to configure. It does not 
 
 ### 3.2 TFT MOSI and clock
 
-**Header/API/root claim:** MOSI44 and CLK43.
+**Resolved (this revision):** the canonical mapping is BL=44, MOSI=42, CLK=38, DC=1, RST=43, CS=45, defined in `tools/pin_configuration/pins_ai_explorer_s3.h` and used consistently by all sketches and guides.
 
-**Working-example claim:** MOSI43 and SCLK44, used by the dedicated ST7735 sketch and guide.
+**Earlier conflict (obsolete):** header/API materials claimed MOSI44/CLK43 while the dedicated ST7735 sketch claimed MOSI43/SCLK44. Both older mappings have been removed from the repository.
 
-**Manual treatment:** the working-example map is the recommended provisional map. Confirm at the connector and PCB traces.
+**Manual treatment:** the canonical map is authoritative. Confirm at the connector and PCB traces.
 
 ### 3.3 SD bus width
 

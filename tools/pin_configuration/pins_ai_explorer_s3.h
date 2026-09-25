@@ -43,20 +43,20 @@
 // ============================================================
 // SPI TFT Display
 // ============================================================
-#define TFT_BL             42    // Backlight control
-#define TFT_MOSI           44    // Master Out Slave In
-#define TFT_CLK            43    // Serial Clock
-#define TFT_DC             38    // Data / Command
-#define TFT_RST             1    // Reset
+#define TFT_BL             44    // Backlight control
+#define TFT_MOSI           42    // Master Out Slave In
+#define TFT_CLK            38    // Serial Clock
+#define TFT_DC             1    // Data / Command
+#define TFT_RST            43    // Reset
 #define TFT_CS             45    // Chip Select
 
 // ============================================================
 // I²C OLED Display
-// NOTE: Shares GPIO43 (SCL) and GPIO44 (SDA) with SPI TFT
+// NOTE: Shares GPIO38 (SDA) and GPIO42 (SCL) with SPI TFT
 //       Do NOT connect both displays simultaneously.
 // ============================================================
-#define OLED_SDA           43    // I²C Data (shared with TFT_CLK)
-#define OLED_SCL           44    // I²C Clock (shared with TFT_MOSI)
+#define OLED_SDA           38    // I²C Data (shared with TFT_CLK)
+#define OLED_SCL           42    // I²C Clock (shared with TFT_MOSI)
 
 // ============================================================
 // Camera Parallel Interface

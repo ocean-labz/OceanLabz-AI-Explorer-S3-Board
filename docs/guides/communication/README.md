@@ -106,7 +106,7 @@ void setup() {
 
 | Property | Value |
 |----------|-------|
-| Pins | SDA=GPIO43, SCL=GPIO44 |
+| Pins | SDA=GPIO38, SCL=GPIO42 |
 | Speed | 100 kHz (standard), 400 kHz (fast) |
 | Shared with | SPI TFT (CLK/MOSI) |
 
@@ -117,7 +117,7 @@ void setup() {
 #include <Wire.h>
 
 void setup() {
-    Wire.begin(43, 44);  // SDA, SCL
+    Wire.begin(38, 42);  // SDA, SCL
     Serial.begin(115200);
     
     for (byte addr = 1; addr < 127; addr++) {
@@ -135,7 +135,7 @@ void setup() {
 
 | Property | Value |
 |----------|-------|
-| Pins | MOSI=44, CLK=43, CS=45, DC=38 |
+| Pins | MOSI=42, CLK=38, CS=45, DC=1 |
 | Speed | Up to 40 MHz (ESP32-S3) |
 | Exclusive to | SPI TFT Display |
 

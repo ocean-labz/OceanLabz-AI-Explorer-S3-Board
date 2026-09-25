@@ -41,12 +41,12 @@
 // Pin Definitions  (AI Explorer S3  ←→  TFT display)
 // ============================================================
 #define TFT_CS     45
-#define TFT_DC     38
-#define TFT_RST     1            // GPIO1 / U0TXD — works with Adafruit_ST7735
-#define TFT_MOSI   43
-#define TFT_SCLK   44
+#define TFT_DC      1            // GPIO1 / U0TXD — works with Adafruit_ST7735
+#define TFT_RST    43
+#define TFT_MOSI   42
+#define TFT_SCLK   38
 #define TFT_MISO   -1            // not connected on this display
-#define TFT_BL     42
+#define TFT_BL     44
 
 // ============================================================
 // SPI Bus & Display Object

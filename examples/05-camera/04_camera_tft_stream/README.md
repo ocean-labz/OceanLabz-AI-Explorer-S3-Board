@@ -48,7 +48,7 @@ Connect the camera via the FPC ribbon cable (**metal contacts facing the board**
 | VCC | **3.3V** |
 | GND | **GND** |
 
-> ⚠️ **Pin note:** The values above are the verified working set used by this sketch. An alternative pin set matching the board's silkscreen labels (BL = 42, MOSI = 43, CLK = 44, DC = 38, RST = 1, CS = 45) is kept in a commented-out block in the sketch — swap the blocks if your display is wired that way.
+> ⚠️ **Pin note:** The values above are the canonical pin set, identical to `tools/pin_configuration/pins_ai_explorer_s3.h`.
 
 > ⚠️ **Shared pins:** Several of these GPIOs are shared with other peripherals (I²C OLED, UART). Do **not** connect conflicting devices at the same time.
 

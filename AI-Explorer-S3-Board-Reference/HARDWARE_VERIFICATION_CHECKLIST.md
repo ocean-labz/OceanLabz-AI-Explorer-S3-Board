@@ -45,11 +45,11 @@
 ## 5. TFT and OLED Interfaces
 
 - [ ] Identify whether display connections are dedicated connectors or expected jumper wiring.
-- [ ] Trace GPIO43 and GPIO44 to the intended TFT signals and resolve MOSI/SCLK reversal.
-- [ ] Verify TFT CS45, DC38, RST1, and backlight42.
+- [ ] Trace GPIO42 and GPIO38 to the intended TFT signals and verify the MOSI/CLK mapping.
+- [ ] Verify TFT CS45, DC1, RST43, and backlight44.
 - [ ] Identify supported TFT controller(s), panel dimensions, tab/init variant, voltage, and logic-level requirements.
 - [ ] Confirm whether MISO is physically absent or merely unused by the example.
-- [ ] Verify OLED SDA43/SCL44, pull-ups, 3.3 V compatibility, and address options.
+- [ ] Verify OLED SDA38/SCL42, pull-ups, 3.3 V compatibility, and address options.
 - [ ] Test whether OLED and TFT can ever coexist safely; document the required multiplexing if so.
 
 ## 6. Audio

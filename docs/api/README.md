@@ -34,16 +34,16 @@ A centralized header file is provided in [`tools/pin_configuration/`](../../tool
 #define SD_D0      46
 
 // --- SPI TFT Display ---
-#define TFT_BL     42
-#define TFT_MOSI   44
-#define TFT_CLK    43
-#define TFT_DC     38
-#define TFT_RST    1
+#define TFT_BL     44
+#define TFT_MOSI   42
+#define TFT_CLK    38
+#define TFT_DC     1
+#define TFT_RST    43
 #define TFT_CS     45
 
 // --- I2C OLED Display ---
-#define OLED_SDA   43
-#define OLED_SCL   44
+#define OLED_SDA   38
+#define OLED_SCL   42
 
 // --- RGB LED (WS2812B / NeoPixel) ---
 #define RGB_LED    14

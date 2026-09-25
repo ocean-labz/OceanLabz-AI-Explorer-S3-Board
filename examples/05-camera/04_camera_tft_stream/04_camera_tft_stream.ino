@@ -92,17 +92,8 @@
 
 // ============================================================
 // TFT Pin Definitions -- OceanLabz AI Explorer S3
-// (Verified working values on this board. The official board-pinout
-//  set from 02_tft_graphics is kept commented out below as a
-//  fallback for displays wired to the silkscreen labels.)
+// (Canonical values -- identical to tools/pin_configuration/pins_ai_explorer_s3.h)
 // ============================================================
-// #define TFT_CS     45
-// #define TFT_DC     38
-// #define TFT_RST     1            // GPIO1 / U0TXD -- works with Adafruit_ST7735
-// #define TFT_MOSI   43
-// #define TFT_SCLK   44
-// #define TFT_MISO   -1            // not connected on this display
-// #define TFT_BL     42
 
 #define TFT_CS     45
 #define TFT_DC     1

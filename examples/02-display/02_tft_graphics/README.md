@@ -33,22 +33,22 @@ The sketch cycles through **5 demo screens** automatically, changing every 3 sec
 
 | TFT Pin | AI Explorer S3 GPIO |
 |---------|:-------------------:|
-| BL (Backlight) | **42** |
-| MOSI | **43** |
-| CLK | **44** |
-| DC | **38** |
-| RST | **1** |
+| BL (Backlight) | **44** |
+| MOSI | **42** |
+| CLK | **38** |
+| DC | **1** |
+| RST | **43** |
 | CS | **45** |
 | VCC | **3.3V** |
 | GND | **GND** |
 
-> ⚠️ **Shared pins:** GPIO43 and GPIO44 are also used by the I²C OLED. Do **not** connect both an OLED and a TFT at the same time.
+> ⚠️ **Shared pins:** GPIO38 and GPIO42 are also used by the I²C OLED. Do **not** connect both an OLED and a TFT at the same time.
 
 > ⚠️ **MISO pin:** The 1.8" ST7735 display does **not** have a MISO pin. The sketch sets `TFT_MISO = -1` to disable it on the SPI bus.
 
 ### ⚡ Pin note
 
-The AI Explorer S3's reference pin header labels TFT-MOSI as **GPIO44** and TFT-CLK as **GPIO43** — but the **actual working pins on this board are reversed**: MOSI = **GPIO43**, CLK = **GPIO44**. The sketch uses the correct working values.
+The pin mapping was revised to the canonical values in `tools/pin_configuration/pins_ai_explorer_s3.h`. Earlier revisions described a reversed MOSI/CLK wiring (MOSI=43, CLK=44); that mapping is obsolete — the sketch uses the current canonical values.
 
 ### ⚡ Self-contained sketch
 
@@ -91,7 +91,7 @@ Ready. Cycling through graphics...
 02_tft_graphics.ino
 ├── #include <Adafruit_GFX.h>         → Adafruit graphics core
 ├── #include <Adafruit_ST7735.h>       → ST7735 driver
-├── #define TFT_CS 45, TFT_DC 38, ... → Pin mappings
+├── #define TFT_CS 45, TFT_DC 1, ... → Pin mappings
 ├── SPIClass tftSPI(FSPI)             → FSPI bus instance
 ├── Adafruit_ST7735 tft(...)           → Display object
 ├── drawCentred()                      → Helper: centred text via getTextBounds()

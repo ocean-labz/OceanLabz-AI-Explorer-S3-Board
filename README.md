@@ -51,8 +51,8 @@ This repository provides everything you need to get started: Arduino-compatible 
 ### 🖥️ Display (Choose One)
 | Type | Interface | Pins |
 |------|-----------|------|
-| **SPI TFT** (e.g., ILI9341) | 4-wire SPI | BL=42, MOSI=44, CLK=43, DC=38, RST=1, CS=45 |
-| **I²C OLED** (e.g., SSD1306) | I²C | SDA=GPIO43, SCL=GPIO44 |
+| **SPI TFT** (e.g., ILI9341) | 4-wire SPI | BL=44, MOSI=42, CLK=38, DC=1, RST=43, CS=45 |
+| **I²C OLED** (e.g., SSD1306) | I²C | SDA=GPIO38, SCL=GPIO42 |
 
 ### 📷 Camera
 | Sensor | Interface |
@@ -129,20 +129,20 @@ This repository provides everything you need to get started: Arduino-compatible 
 ### SPI TFT Display
 | Signal | GPIO Pin |
 |--------|:--------:|
-| BL (Backlight) | **42** |
-| MOSI (Master Out Slave In) | **44** |
-| CLK (Serial Clock) | **43** |
-| DC (Data / Command) | **38** |
-| RST (Reset) | **1** |
+| BL (Backlight) | **44** |
+| MOSI (Master Out Slave In) | **42** |
+| CLK (Serial Clock) | **38** |
+| DC (Data / Command) | **1** |
+| RST (Reset) | **43** |
 | CS (Chip Select) | **45** |
 
 ### I²C OLED Display
 | Signal | GPIO Pin |
 |--------|:--------:|
-| SDA (Data) | **43** |
-| SCL (Clock) | **44** |
+| SDA (Data) | **38** |
+| SCL (Clock) | **42** |
 
-> **⚠️ Display Conflict:** GPIO43 and GPIO44 are shared between SPI TFT (CLK/MOSI) and I²C OLED (SCL/SDA). **Do not connect both displays at the same time.**
+> **⚠️ Display Conflict:** GPIO38 and GPIO42 are shared between SPI TFT (CLK/MOSI) and I²C OLED (SDA/SCL). **Do not connect both displays at the same time.**
 
 ### RGB LED
 | Signal | GPIO Pin |
@@ -304,7 +304,7 @@ All examples are organized by complexity and feature. Open them directly from th
 
 ### Display Not Working
 - Verify you are using the correct library for your display
-- Check that GPIO43/44 are not shared between TFT and OLED (use only one)
+- Check that GPIO38/42 are not shared between TFT and OLED (use only one)
 - For TFT: configure `TFT_eSPI` with the `User_Setup.h` file provided in the example
 
 ### Audio Not Working

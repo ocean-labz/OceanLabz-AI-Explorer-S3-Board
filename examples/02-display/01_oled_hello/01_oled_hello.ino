@@ -35,8 +35,8 @@
 #define SCREEN_HEIGHT    64
 
 // I²C pins on the AI Explorer S3
-#define OLED_SDA         43
-#define OLED_SCL         44
+#define OLED_SDA         38
+#define OLED_SCL         42
 
 // Most OLED modules use address 0x3C; try 0x3D if yours differs
 #define OLED_ADDR        0x3C

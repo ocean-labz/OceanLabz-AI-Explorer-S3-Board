@@ -11,7 +11,7 @@ This guide covers setting up both display options for the OceanLabz AI Explorer 
 | **I²C OLED** (SSD1306/SH1106) | I²C | 128×64 | Adafruit SSD1306 |
 | **SPI TFT** (ST7735) | SPI | 128×160 | Adafruit ST7735 + Adafruit GFX |
 
-> **⚠️ Only one display type can be used at a time.** GPIO43 and GPIO44 are shared between SPI (CLK/MOSI) and I²C (SCL/SDA).
+> **⚠️ Only one display type can be used at a time.** GPIO38 and GPIO42 are shared between SPI (CLK/MOSI) and I²C (SDA/SCL).
 
 ---
 
@@ -20,8 +20,8 @@ This guide covers setting up both display options for the OceanLabz AI Explorer 
 ### Wiring
 | OLED Pin | GPIO |
 |----------|:----:|
-| SDA | **43** |
-| SCL | **44** |
+| SDA | **38** |
+| SCL | **42** |
 | VCC | 3.3V |
 | GND | GND |
 
@@ -42,16 +42,16 @@ Install via Library Manager:
 ### Wiring
 | TFT Pin | GPIO |
 |---------|:----:|
-| BL (Backlight) | **42** |
-| MOSI | **44** |
-| CLK | **43** |
-| DC | **38** |
-| RST | **1** |
+| BL (Backlight) | **44** |
+| MOSI | **42** |
+| CLK | **38** |
+| DC | **1** |
+| RST | **43** |
 | CS | **45** |
 | VCC | 3.3V |
 | GND | GND |
 
-> **Pin note:** The reference pin header labels TFT-MOSI as GPIO44 and TFT-CLK as GPIO43, but the **working pins on this board are reversed**. Use MOSI=43, CLK=44 as shown above.
+> **Pin note:** These match the canonical values in `tools/pin_configuration/pins_ai_explorer_s3.h`. Earlier revisions described a reversed MOSI/CLK wiring (MOSI=43, CLK=44); that mapping is obsolete — use the values above.
 
 ### Required Libraries
 Install via Library Manager:

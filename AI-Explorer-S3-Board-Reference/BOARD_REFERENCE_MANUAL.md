@@ -75,25 +75,25 @@ Other ESP32-S3 capabilities may exist at the silicon level, but only board-level
 | SD_MMC | CMD | 3 | 1-bit mode |
 | SD_MMC | CLK | 2 | 1-bit mode |
 | SD_MMC | D0 | 46 | 1-bit mode |
-| OLED I2C | SDA | 43 | External OLED example |
-| OLED I2C | SCL | 44 | External OLED example |
+| OLED I2C | SDA | 38 | External OLED example |
+| OLED I2C | SCL | 42 | External OLED example |
 | BOOT | Download/trigger input | 0 | Used as active-low capture trigger |
 
 ### 5.2 TFT assignments
 
-The repository contains two incompatible TFT data/clock mappings. The dedicated ST7735 sketch and its guide explicitly report the following as working:
+The repository now uses a single canonical TFT mapping, defined in `tools/pin_configuration/pins_ai_explorer_s3.h` and used by all sketches and guides:
 
-| TFT signal | Working-example GPIO | Header/API claim |
-|---|---:|---:|
-| BL | 42 | 42 |
-| MOSI | **43** | **44** |
-| SCLK/CLK | **44** | **43** |
-| DC | 38 | 38 |
-| RST | 1 | 1 |
-| CS | 45 | 45 |
-| MISO | Not used (`-1`) | Not defined |
+| TFT signal | GPIO |
+|---|---:|
+| BL | 44 |
+| MOSI | 42 |
+| SCLK/CLK | 38 |
+| DC | 1 |
+| RST | 43 |
+| CS | 45 |
+| MISO | Not used (`-1`) |
 
-Use of GPIO43 as MOSI and GPIO44 as SCLK has the strongest execution evidence. PCB continuity verification is required before treating either map as authoritative.
+Earlier revisions described a reversed MOSI/CLK wiring (MOSI=43, CLK=44, BL=42, DC=38, RST=1); that mapping is obsolete and has been removed. PCB continuity verification is still recommended.
 
 ### 5.3 Camera assignments
 
@@ -174,8 +174,8 @@ The implemented OLED example uses an external 128 x 64 SSD1306 display:
 
 | OLED pin | Connection |
 |---|---|
-| SDA | GPIO43 |
-| SCL | GPIO44 |
+| SDA | GPIO38 |
+| SCL | GPIO42 |
 | VCC | 3.3 V |
 | GND | GND |
 | Address | 0x3C in code; 0x3D documented as an alternative |
@@ -191,14 +191,14 @@ The implemented display is an external 1.8-inch ST7735, 128 x 160, described as 
 - FSPI (`SPIClass(FSPI)`)
 - `INITR_BLACKTAB`
 - Rotation 1
-- MOSI GPIO43 and SCLK GPIO44
+- MOSI GPIO42 and SCLK GPIO38
 - No MISO
 
 Other documents mention ILI9341 240 x 320 and TFT_eSPI, but no viewfinder sketch exists and the current ST7735 guide reports a TFT_eSPI `StoreProhibited` failure. Treat ILI9341/viewfinder support as documented intent, not an implemented reference design.
 
 ### 9.3 Display resource conflict
 
-GPIO43 and GPIO44 are used by both the OLED and TFT examples with different bus protocols. The repository instructs users not to connect both displays simultaneously. Electrical multiplexing or bus coexistence support is **Not specified in the provided documentation**.
+GPIO38 and GPIO42 are used by both the OLED and TFT examples with different bus protocols. The repository instructs users not to connect both displays simultaneously. Electrical multiplexing or bus coexistence support is **Not specified in the provided documentation**.
 
 ## 10. Camera Interface
 
@@ -286,8 +286,8 @@ An older variant description claims GPIO14 is shared with camera VSYNC. That con
 | Bluetooth | Bluetooth 5.0 LE documented; no dedicated BLE example included |
 | USB CDC | Documented and used for serial monitoring |
 | USB Serial/JTAG | Documented at module/board level |
-| I2C | OLED example on GPIO43/44 |
-| SPI | TFT example on FSPI with disputed GPIO43/44 assignment |
+| I2C | OLED example on GPIO38/42 |
+| SPI | TFT example on FSPI with canonical GPIO42/38 assignment |
 | I2S | Microphone on port 0; speaker on port 1 |
 | SD_MMC | One-bit bus on GPIO3/2/46 |
 | Camera SCCB/DVP | Implemented, but connector map conflicts with prose |
@@ -311,8 +311,8 @@ Partition choice is application-dependent. The repository does not define a cust
 
 ## 17. Peripheral Sharing and Restrictions
 
-- GPIO43 and GPIO44 are shared by the external OLED and TFT examples.
-- TFT signal direction on GPIO43/44 is disputed.
+- GPIO38 and GPIO42 are shared by the external OLED and TFT examples.
+- TFT signal direction is defined by the canonical mapping (MOSI=42, CLK=38).
 - GPIO14 LED/camera sharing is claimed only by conflicting older prose.
 - GPIO0 is both BOOT strap and an application button.
 - Camera and SD can run together in the provided capture example using the implemented maps.
@@ -326,8 +326,8 @@ Partition choice is application-dependent. The repository does not define a cust
 
 ```text
 AI Explorer S3        OLED
-GPIO43  ------------  SDA
-GPIO44  ------------  SCL
+GPIO38  ------------  SDA
+GPIO42  ------------  SCL
 3.3V    ------------  VCC
 GND     ------------  GND
 ```
@@ -336,11 +336,11 @@ GND     ------------  GND
 
 ```text
 AI Explorer S3        ST7735
-GPIO42  ------------  BL
-GPIO43  ------------  MOSI
-GPIO44  ------------  CLK
-GPIO38  ------------  DC
-GPIO1   ------------  RST
+GPIO44  ------------  BL
+GPIO42  ------------  MOSI
+GPIO38  ------------  CLK
+GPIO1   ------------  DC
+GPIO43  ------------  RST
 GPIO45  ------------  CS
 3.3V    ------------  VCC
 GND     ------------  GND
@@ -474,8 +474,8 @@ The repository provides example `esptool` commands but does not include the refe
 | Serial output unreadable | Set monitor to 115200 baud |
 | PSRAM unavailable | Select OPI PSRAM and recompile |
 | RGB LED dark/wrong color | GPIO14; Adafruit NeoPixel; GRB/800 kHz; brightness |
-| OLED initialization fails | SDA43/SCL44, 3.3 V, ground, address 0x3C/0x3D |
-| TFT blank | Verify ST7735 controller/init tab and disputed MOSI43/SCLK44 mapping |
+| OLED initialization fails | SDA38/SCL42, 3.3 V, ground, address 0x3C/0x3D |
+| TFT blank | Verify ST7735 controller/init tab and the MOSI42/SCLK38 mapping |
 | Camera initialization fails | Ribbon orientation, camera model, OPI PSRAM, implemented camera mapping |
 | SD mount fails | FAT32, insertion, CMD3/CLK2/D0=46, one-bit mount flag |
 | No microphone data | GPIO39/40/41, I2S port 0, channel/bit alignment |
